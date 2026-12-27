@@ -43,6 +43,8 @@ import android.view.WindowInsets;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.annotation.VisibleForTesting;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -451,6 +453,12 @@ public class RecyclerViewFastScroller extends View {
 
     private float getScrollThumbRadius() {
         return mWidth + mThumbPadding + mThumbPadding;
+    }
+
+    @VisibleForTesting
+    @Nullable
+    ObjectAnimator getWidthAnimator() {
+        return mWidthAnimator;
     }
 
     /**
