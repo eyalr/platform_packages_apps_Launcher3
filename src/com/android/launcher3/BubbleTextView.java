@@ -116,6 +116,7 @@ import com.android.launcher3.util.SafeCloseable;
 import com.android.launcher3.util.ShortcutUtil;
 import com.android.launcher3.util.Themes;
 import com.android.launcher3.views.ActivityContext;
+import com.android.launcher3.views.DoubleShadowBubbleTextView;
 import com.android.launcher3.views.FloatingIconViewCompanion;
 
 import java.text.NumberFormat;
@@ -1354,8 +1355,11 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
             boolean isDotted = mDotInfo != null;
             float newDotScale = isDotted ? 1f : 0;
             if (wasDotted || isDotted) {
-                // Animate when a dot is first added or when it is removed.
-                if (animate && (wasDotted ^ isDotted) && isShown()) {
+                // Other subclasses may update the protected dot parameters themselves.
+                if (animate && (wasDotted ^ isDotted) && isShown()
+                        && (mDotParams.scale != newDotScale
+                                || (getClass() != BubbleTextView.class
+                                        && getClass() != DoubleShadowBubbleTextView.class))) {
                     animateDotScale(newDotScale);
                 } else {
                     cancelDotScaleAnim();

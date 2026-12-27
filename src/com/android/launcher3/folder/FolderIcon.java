@@ -530,8 +530,9 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
         }
         boolean isDotted = mDotInfo.hasDot();
         float newDotScale = isDotted ? 1f : 0f;
-        // Animate when a dot is first added or when it is removed.
-        if ((hadDot ^ isDotted) && isShown()) {
+        // Animate when a dot is added or removed and its scale needs to change.
+        if ((hadDot ^ isDotted) && isShown()
+                && (mDotScale != newDotScale || getClass() != FolderIcon.class)) {
             animateDotScale(newDotScale);
         } else {
             cancelDotScaleAnim();
