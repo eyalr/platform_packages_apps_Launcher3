@@ -461,8 +461,14 @@ public class RecyclerViewFastScroller extends View {
             mWidthAnimator.cancel();
         }
 
-        mWidthAnimator = ObjectAnimator.ofInt(this, TRACK_WIDTH,
-                isScrolling ? mMaxWidth : mMinWidth);
+        final int targetWidth = isScrolling ? mMaxWidth : mMinWidth;
+        if (mWidth == targetWidth) {
+            // A quick release can cancel the opening animation before the width changes.
+            mWidthAnimator = null;
+            return;
+        }
+
+        mWidthAnimator = ObjectAnimator.ofInt(this, TRACK_WIDTH, targetWidth);
         mWidthAnimator.setDuration(SCROLL_BAR_VIS_DURATION);
         mWidthAnimator.start();
     }
